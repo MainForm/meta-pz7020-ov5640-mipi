@@ -1,0 +1,42 @@
+/ {
+    compatible = "xlnx,pz7020_starlite", "xlnx,zynq-7000";
+
+    aliases {
+        serial0 = &uart0;
+    };
+};
+
+/ {
+    usb_phy0: phy0@e0002000 {
+        compatible = "ulpi-phy";
+        #phy-cells = <0>;
+        reg = <0xe0002000 0x1000>;
+        view-port = <0x0170>;
+        drv-vbus;
+    };
+};
+
+&usb0 {
+    status = "okay";
+    dr_mode = "host";
+    usb-phy = <&usb_phy0>;
+};
+
+&gem0 {
+    /* The MDIO bus below owns the PHY address cells. */
+    /delete-property/ #address-cells;
+    /delete-property/ #size-cells;
+    status = "okay";
+    phy-mode = "rgmii-id";
+    phy-handle = <&ethphy0>;
+
+    mdio {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        /* StarLite RTL8211F on MDIO address 0. */
+        ethphy0: ethernet-phy@0 {
+            reg = <0>;
+        };
+    };
+};

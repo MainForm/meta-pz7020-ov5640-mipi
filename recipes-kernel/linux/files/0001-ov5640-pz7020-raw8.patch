@@ -1,0 +1,91 @@
+Subject: [PATCH] media: ov5640: use StarLite RAW8 capture timings
+
+Use the clock and sensor values tested on the PZ7020 at 720p and
+1080p. Keep the CSI link frequency control in sync with the 720p PLL.
+
+Upstream-Status: Inappropriate [board-specific sensor tuning]
+
+--- a/drivers/media/i2c/ov5640.c
++++ b/drivers/media/i2c/ov5640.c
+@@ -175,7 +175,7 @@
+ 	992000000, 888000000, 768000000, 744000000, 672000000, 672000000,
+ 	592000000, 592000000, 576000000, 576000000, 496000000, 496000000,
+ 	384000000, 384000000, 384000000, 336000000, 296000000, 288000000,
+-	248000000, 192000000, 192000000, 192000000, 96000000,
++	248000000, 192000000, 192000000, 192000000, 96000000, 216000000,
+ };
+ 
+ /* Link freq for default mode: UYVY 16 bpp, 2 data lanes. */
+@@ -1373,6 +1373,15 @@
+ #define OV5640_PCLK_ROOT_DIV			1
+ #define OV5640_PLL_SYS_ROOT_DIVIDER_BYPASS	0x00
+ 
++/* PZ7020 StarLite: the tested RAW8 profiles use a 12 MHz two-lane module. */
++static bool ov5640_pz7020_raw8(const struct ov5640_dev *sensor)
++{
++	return ov5640_is_csi2(sensor) && sensor->xclk_freq == 12000000 &&
++	       sensor->ep.bus.mipi_csi2.num_data_lanes == 2 &&
++	       sensor->fmt.code == MEDIA_BUS_FMT_SBGGR8_1X8 &&
++	       sensor->current_fr == OV5640_30_FPS;
++}
++
+ static unsigned long ov5640_compute_sys_clk(struct ov5640_dev *sensor,
+ 					    u8 pll_prediv, u8 pll_mult,
+ 					    u8 sysdiv)
+@@ -1519,6 +1528,15 @@
+ 	num_lanes = sensor->ep.bus.mipi_csi2.num_data_lanes;
+ 	sample_rate = (link_freq * mipi_div * num_lanes * 2) / 16;
+ 	pclk_period = 2000000000UL / sample_rate;
++
++	/* Use the tested 864 MHz VCO and divide by two at 720p. */
++	if (ov5640_pz7020_raw8(sensor) &&
++	    sensor->current_mode->id == OV5640_MODE_720P_1280_720) {
++		sysdiv = 2;
++		mipi_div = 2;
++		mult = 0xd8;
++		pclk_period = 0x11;
++	}
+ 
+ 	/* Program the clock tree registers. */
+ 	ret = ov5640_mod_reg(sensor, OV5640_REG_SC_PLL_CTRL0, 0x0f, bit_div);
+@@ -2367,6 +2385,14 @@
+ 	}
+ 	if (ret < 0)
+ 		goto restore_auto_exp_gain;
++
++	/* Override the 1080p table after it has loaded to avoid severe striping. */
++	if (ov5640_pz7020_raw8(sensor) &&
++	    mode->id == OV5640_MODE_1080P_1920_1080) {
++		ret = ov5640_write_reg(sensor, 0x3618, 0x00);
++		if (ret)
++			goto restore_auto_exp_gain;
++	}
+ 
+ 	/* restore auto gain and exposure */
+ 	if (auto_gain)
+@@ -2900,6 +2926,9 @@
+ 	bpp = ov5640_code_to_bpp(sensor, fmt->code);
+ 	do {
+ 		pixel_rate = ov5640_pixel_rates[pixel_rate_id];
++		if (ov5640_pz7020_raw8(sensor) &&
++		    mode->id == OV5640_MODE_720P_1280_720)
++			pixel_rate = 108000000;
+ 		link_freq = pixel_rate * bpp / (2 * num_lanes);
+ 	} while (link_freq >= 1000000000U &&
+ 		 ++pixel_rate_id < OV5640_NUM_PIXEL_RATES);
+@@ -2980,8 +3009,14 @@
+ 		sensor->current_mode = new_mode;
+ 		sensor->pending_mode_change = true;
+ 	}
+-	if (mbus_fmt->code != sensor->fmt.code)
++	if (mbus_fmt->code != sensor->fmt.code) {
++		/* Restore the mode table and PLL when entering or leaving RAW8. */
++		if (ov5640_is_csi2(sensor) &&
++		    (sensor->fmt.code == MEDIA_BUS_FMT_SBGGR8_1X8 ||
++		     mbus_fmt->code == MEDIA_BUS_FMT_SBGGR8_1X8))
++			sensor->pending_mode_change = true;
+ 		sensor->pending_fmt_change = true;
++	}
+ 
+ 	/* update format even if code is unchanged, resolution might change */
+ 	sensor->fmt = *mbus_fmt;

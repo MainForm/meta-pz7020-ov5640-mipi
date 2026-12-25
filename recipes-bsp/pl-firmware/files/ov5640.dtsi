@@ -1,0 +1,149 @@
+/* Include at the end of EDF pl.dtso. Module supplies are assumed always on.
+ * camera_clocks/clk_out2 drives W8. PS I2C0 uses EMIO on Y11/T5.
+ */
+/ {
+    fragment@100 {
+        target-path = "/";
+        __overlay__ {
+            cam_ov5640_clk: pz7020-camera-clock {
+                compatible = "fixed-clock";
+                #clock-cells = <0>;
+                clock-frequency = <12000000>;
+            };
+            cam_ov5640_vana: pz7020-camera-vana {
+                compatible = "regulator-fixed";
+                regulator-name = "pz7020-ov5640-vana";
+            };
+            cam_ov5640_vdig: pz7020-camera-vdig {
+                compatible = "regulator-fixed";
+                regulator-name = "pz7020-ov5640-vdig";
+            };
+            cam_ov5640_vddl: pz7020-camera-vddl {
+                compatible = "regulator-fixed";
+                regulator-name = "pz7020-ov5640-vddl";
+            };
+        };
+    };
+};
+
+&i2c0 {
+    status = "okay";
+    clock-frequency = <400000>;
+    #address-cells = <1>;
+    #size-cells = <0>;
+
+    ov5640: sensor@3c {
+        compatible = "ovti,ov5640";
+        reg = <0x3c>;
+        /* RESET_N is the only control line. EDF 6.18 leaves a standalone
+         * reset asserted, so use the driver's powerdown sequence. */
+        powerdown-gpios = <&cam_reset_gpio 0 1>;
+        clock-names = "xclk";
+        clocks = <&cam_ov5640_clk>;
+        AVDD-supply = <&cam_ov5640_vana>;
+        DOVDD-supply = <&cam_ov5640_vdig>;
+        DVDD-supply = <&cam_ov5640_vddl>;
+        port {
+            ov5640_0: endpoint {
+                remote-endpoint = <&mipi_csi_inmipi_csi2_rx_subsystem_0>;
+                data-lanes = <1 2>;
+                clock-lanes = <0>;
+                clock-noncontinuous;
+                link-frequencies = /bits/ 64 <296000000>;
+            };
+        };
+    };
+};
+
+/* Both AXIS converters are fixed wiring without software controls.
+ * Model the adjacent V4L2 subdevices as direct peers. The physical
+ * R/B swap between demosaic and gamma remains in the bitstream.
+ */
+/delete-node/ &csi_dest;
+/delete-node/ &axis_rb_swap;
+
+&mipi_csi2_rx_subsystem_0csi_dest {
+    remote-endpoint = <&v_demosaic_0csi_dest>;
+};
+
+&v_demosaic_0csi_dest {
+    remote-endpoint = <&mipi_csi2_rx_subsystem_0csi_dest>;
+};
+
+&demosaic_port1v_demosaic_0 {
+    demo_out: endpoint {
+        remote-endpoint = <&gamma_in>;
+    };
+};
+
+&gamma_port0v_gamma_lut_0 {
+    gamma_in: endpoint {
+        remote-endpoint = <&demo_out>;
+    };
+};
+
+/* RAW8, one pixel per clock */
+&mipi_csi2_rx_subsystem_0 {
+    /delete-property/ xlnx,en-vcx;
+    xlnx,csi-pxl-format = <0x2a>;
+    xlnx,axis-tdata-width = <8>;
+};
+
+&mipi_csi_inmipi_csi2_rx_subsystem_0 {
+    remote-endpoint = <&ov5640_0>;
+    clock-lanes = <0>;
+    data-lanes = <1 2>;
+    clock-noncontinuous;
+};
+
+&mipi_csi_port0mipi_csi2_rx_subsystem_0 {
+    xlnx,video-width = <8>;
+};
+
+&mipi_csi_port1mipi_csi2_rx_subsystem_0 {
+    xlnx,video-width = <8>;
+};
+
+&demosaic_port0v_demosaic_0 {
+    xlnx,video-format = <12>; /* XVIP_VF_MONO_SENSOR */
+    xlnx,video-width = <8>;
+    xlnx,cfa-pattern = "rggb";
+};
+
+/* XVIP_VF_RBG is the Xilinx component order for the RGB path. */
+&demosaic_port1v_demosaic_0 {
+    xlnx,video-format = <2>;
+    xlnx,video-width = <8>;
+};
+
+&gamma_port0v_gamma_lut_0 {
+    xlnx,video-format = <2>;
+};
+
+&gamma_port1v_gamma_lut_0 {
+    xlnx,video-format = <2>;
+};
+
+&csc_port0v_proc_ss_csc {
+    xlnx,video-format = <2>;
+};
+
+&csc_port1v_proc_ss_csc {
+    xlnx,video-format = <2>;
+};
+
+&scaler_port0v_proc_ss_scaler {
+    xlnx,video-format = <2>;
+};
+
+/* Keep the generated YUV420 output and NV12-capable framebuffer. */
+&v_proc_ss_scaler {
+    /delete-property/ xlnx,enable-csc;
+};
+
+/* xilinx-vpss-scaler owns the AXIS reset registers at base + 0x10000.
+ * A separate gpio-xilinx probe would reserve part of the scaler's MMIO. */
+&v_proc_ss_scaler_reset_sel_axis {
+    status = "disabled";
+};
+
