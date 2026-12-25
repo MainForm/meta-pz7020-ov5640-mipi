@@ -1,4 +1,4 @@
-# meta-pz7020
+# PZ7020 StarLite OV5640 MIPI Yocto Layer
 
 ## 1. Layer 소개
 
