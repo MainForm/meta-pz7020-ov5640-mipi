@@ -1,0 +1,1 @@
+MACHINE_NAME="pz7020-sdt-full"

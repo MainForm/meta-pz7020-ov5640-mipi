@@ -1,0 +1,1824 @@
+/dts-v1/;
+/ {
+        #address-cells = <0x1>;
+        #size-cells = <0x1>;
+        compatible = "xlnx,zynq-7000";
+        model = "Xilinx Zynq";
+        device_id = "7z020";
+        slrcount = <0x1>;
+        family = "Zynq";
+        speed_grade = "2";
+        pruned-sdt = <0x1>;
+
+        options {
+
+                u-boot {
+                        compatible = "u-boot,config";
+                        bootscr-address = /bits/ 64 <0x3000000>;
+                };
+        };
+
+        cpus_a9: cpus-a9@0 {
+                phandle = <0x4a>;
+                #address-cells = <0x1>;
+                #size-cells = <0x0>;
+                compatible = "cpus,cluster";
+                address-map = <0xf0000000 &amba 0xf0000000 0x10000000>,
+                 <0x100000 &ps7_ddr_0_memory 0x100000 0x1ff00000>,
+                 <0x0 &ps7_ram_0_memory 0x0 0x30000>,
+                 <0xffff0000 &ps7_ram_1_memory 0xffff0000 0xfe00>,
+                 <0x41200000 &cam_reset_gpio 0x41200000 0x10000>,
+                 <0x41210000 &csi_reset_gpio 0x41210000 0x10000>,
+                 <0x41220000 &video_reset_gpio 0x41220000 0x10000>,
+                 <0x43c00000 &mipi_csi2_rx_subsystem_0 0x43c00000 0x10000>,
+                 <0x43c10000 &v_demosaic_0 0x43c10000 0x10000>,
+                 <0x43c20000 &v_frmbuf_wr_0 0x43c20000 0x10000>,
+                 <0x43c30000 &v_gamma_lut_0 0x43c30000 0x10000>,
+                 <0x43c40000 &v_proc_ss_csc 0x43c40000 0x10000>,
+                 <0x43c80000 &v_proc_ss_scaler 0x43c80000 0x40000>,
+                 <0xf8008000 &ps7_afi_0 0xf8008000 0x1000>,
+                 <0xf8009000 &ps7_afi_1 0xf8009000 0x1000>,
+                 <0xf800a000 &ps7_afi_2 0xf800a000 0x1000>,
+                 <0xf800b000 &ps7_afi_3 0xf800b000 0x1000>,
+                 <0xf8800000 &coresight 0xf8800000 0x100000>,
+                 <0xf8006000 &mc 0xf8006000 0x1000>,
+                 <0xf8007000 &devcfg 0xf8007000 0x100>,
+                 <0xf8004000 &ps7_dma_ns 0xf8004000 0x1000>,
+                 <0xf8003000 &dmac_s 0xf8003000 0x1000>,
+                 <0xe000b000 &gem0 0xe000b000 0x1000>,
+                 <0xf8f00200 &global_timer 0xf8f00200 0x100>,
+                 <0xe000a000 &gpio0 0xe000a000 0x1000>,
+                 <0xf8900000 &ps7_gpv_0 0xf8900000 0x100000>,
+                 <0xe0004000 &i2c0 0xe0004000 0x1000>,
+                 <0xf8f01000 &intc 0xf8f01000 0x1000>,
+                 <0xe0200000 &ps7_iop_bus_config_0 0xe0200000 0x1000>,
+                 <0xf8f02000 &L2 0xf8f02000 0x1000>,
+                 <0xf800c000 &ps7_ocmc_0 0xf800c000 0x1000>,
+                 <0xf8891000 &ps7_pmu_0 0xf8891000 0x1000>,
+                 <0xe000d000 &qspi 0xe000d000 0x1000>,
+                 <0xfc000000 &ps7_qspi_linear_0_memory 0xfc000000 0x1000000>,
+                 <0xf8f00000 &ps7_scuc_0 0xf8f00000 0xfd>,
+                 <0xf8f00600 &scutimer 0xf8f00600 0x20>,
+                 <0xf8f00620 &scuwdt 0xf8f00620 0xe0>,
+                 <0xe0100000 &sdhci0 0xe0100000 0x1000>,
+                 <0xf8000000 &slcr 0xf8000000 0x1000>,
+                 <0xe0000000 &uart0 0xe0000000 0x1000>,
+                 <0xe0002000 &usb0 0xe0002000 0x1000>,
+                 <0xf8007100 &adc 0xf8007100 0x21>,
+                 <0x0 &mipi_csi2_rx_subsystem_0_rx 0x0 0x1000>,
+                 <0x0 &v_proc_ss_csc_csc 0x0 0x10000>,
+                 <0x0 &v_proc_ss_scaler_hsc 0x0 0x10000>,
+                 <0x10000 &v_proc_ss_scaler_reset_sel_axis 0x10000 0x10000>,
+                 <0x20000 &v_proc_ss_scaler_vsc 0x20000 0x10000>;
+                #ranges-address-cells = <0x1>;
+                #ranges-size-cells = <0x1>;
+
+                ps7_cortexa9_0: cpu@0 {
+                        phandle = <0x3a>;
+                        compatible = "arm,cortex-a9";
+                        device_type = "cpu";
+                        reg = <0x0>;
+                        clocks = <&clkc 0x3>;
+                        clock-latency = <0x3e8>;
+                        cpu0-supply = <&regulator_vccpint>;
+                        operating-points = <0xa2c2b 0xf4240 0x51616 0xf4240>;
+                        xlnx,i-cache-size = <0x8000>;
+                        xlnx,d-cache-line-size = <0x14>;
+                        xlnx,i-cache-line-size = <0x14>;
+                        xlnx,cpu-1x-clk-freq-hz = <0x79dbbf3>;
+                        xlnx,ip-name = "ps7_cortexa9";
+                        xlnx,d-cache-size = <0x8000>;
+                        xlnx,num-cores = <0x2>;
+                        xlnx,cpu-clk-freq-hz = <0x2db267bf>;
+                        bus-handle = <0x1>;
+                };
+
+                ps7_cortexa9_1: cpu@1 {
+                        phandle = <0x3c>;
+                        compatible = "arm,cortex-a9";
+                        device_type = "cpu";
+                        reg = <0x1>;
+                        clocks = <&clkc 0x3>;
+                        xlnx,i-cache-size = <0x8000>;
+                        xlnx,d-cache-line-size = <0x14>;
+                        xlnx,i-cache-line-size = <0x14>;
+                        xlnx,cpu-1x-clk-freq-hz = <0x79dbbf3>;
+                        xlnx,ip-name = "ps7_cortexa9";
+                        xlnx,d-cache-size = <0x8000>;
+                        xlnx,cpu-clk-freq-hz = <0x2db267bf>;
+                        bus-handle = <0x1>;
+                };
+        };
+
+        fpga_full: fpga-region {
+                phandle = <0x4b>;
+                compatible = "fpga-region";
+                fpga-mgr = <&devcfg>;
+                #address-cells = <0x1>;
+                #size-cells = <0x1>;
+                ranges;
+        };
+
+        pmu@f8891000 {
+                compatible = "arm,cortex-a9-pmu";
+                interrupts = <0x0 0x5 0x4 0x0 0x6 0x4>;
+                interrupt-parent = <&intc>;
+                reg = <0xf8891000 0x1000 0xf8893000 0x1000>;
+        };
+
+        regulator_vccpint: fixedregulator {
+                phandle = <0x31>;
+                compatible = "regulator-fixed";
+                regulator-name = "VCCPINT";
+                regulator-min-microvolt = <0xf4240>;
+                regulator-max-microvolt = <0xf4240>;
+                regulator-boot-on;
+                regulator-always-on;
+        };
+
+        replicator {
+                compatible = "arm,coresight-static-replicator";
+                clocks = <&clkc 0x1b>,
+                 <&clkc 0x2e>,
+                 <&clkc 0x2f>;
+                clock-names = "apb_pclk", "dbg_trc", "dbg_apb";
+
+                out-ports {
+                        #address-cells = <0x1>;
+                        #size-cells = <0x0>;
+
+                        port@0 {
+                                reg = <0x0>;
+
+                                replicator_out_port0: endpoint {
+                                        phandle = <0x36>;
+                                        remote-endpoint = <&tpiu_in_port>;
+                                };
+                        };
+
+                        port@1 {
+                                reg = <0x1>;
+
+                                replicator_out_port1: endpoint {
+                                        phandle = <0x35>;
+                                        remote-endpoint = <&etb_in_port>;
+                                };
+                        };
+                };
+
+                in-ports {
+
+                        port {
+
+                                replicator_in_port0: endpoint {
+                                        phandle = <0x37>;
+                                        remote-endpoint = <&funnel_out_port>;
+                                };
+                        };
+                };
+        };
+
+        amba: axi {
+                phandle = <0x1>;
+                bootph-all;
+                compatible = "simple-bus";
+                #address-cells = <0x1>;
+                #size-cells = <0x1>;
+                interrupt-parent = <&intc>;
+                ranges;
+
+                adc: adc@f8007100 {
+                        phandle = <0x2a>;
+                        compatible = "xlnx,zynq-xadc-1.00.a";
+                        reg = <0xf8007100 0x20>;
+                        interrupts = <0x0 0x7 0x4>;
+                        interrupt-parent = <&intc>;
+                        clocks = <&clkc 0xc>;
+                        status = "okay";
+                        xlnx,ip-name = "ps7_xadc";
+                        xlnx,name = "ps7_xadc_0";
+                };
+
+                gpio0: gpio@e000a000 {
+                        phandle = <0x19>;
+                        compatible = "xlnx,zynq-gpio-1.0";
+                        #gpio-cells = <0x2>;
+                        clocks = <&clkc 0x2a>;
+                        gpio-controller;
+                        interrupt-controller;
+                        #interrupt-cells = <0x2>;
+                        interrupt-parent = <&intc>;
+                        interrupts = <0x0 0x14 0x4>;
+                        reg = <0xe000a000 0x1000>;
+                        xlnx,mio-gpio-mask = <0x5600>;
+                        status = "okay";
+                        gpio-mask-high = <0x0>;
+                        xlnx,emio-gpio-width = <0x40>;
+                        xlnx,ip-name = "ps7_gpio";
+                        gpio-mask-low = <0x5600>;
+                        emio-gpio-width = <0x40>;
+                        xlnx,name = "ps7_gpio_0";
+                };
+
+                i2c0: i2c@e0004000 {
+                        phandle = <0x1b>;
+                        compatible = "cdns,i2c-r1p10";
+                        status = "okay";
+                        clocks = <&clkc 0x26>;
+                        interrupt-parent = <&intc>;
+                        interrupts = <0x0 0x19 0x4>;
+                        clock-frequency = <0x61a80>;
+                        reg = <0xe0004000 0x1000>;
+                        #address-cells = <0x1>;
+                        #size-cells = <0x0>;
+                        xlnx,has-interrupt = <0x1>;
+                        xlnx,clock-freq = <0x79dbbf3>;
+                        xlnx,i2c-clk-freq-hz = <0x79dbbf3>;
+                        xlnx,ip-name = "ps7_i2c";
+                        xlnx,name = "ps7_i2c_0";
+                };
+
+                intc: interrupt-controller@f8f01000 {
+                        phandle = <0x1c>;
+                        compatible = "arm,cortex-a9-gic";
+                        #interrupt-cells = <0x3>;
+                        interrupt-controller;
+                        reg = <0xf8f01000 0x1000 0xf8f00100 0x100>;
+                        status = "okay";
+                        xlnx,irq-f2p-mode = "DIRECT";
+                        xlnx,ip-name = "ps7_intc_dist";
+                        xlnx,name = "ps7_intc_dist_0";
+                };
+
+                L2: cache-controller@f8f02000 {
+                        phandle = <0x1e>;
+                        compatible = "arm,pl310-cache";
+                        reg = <0xf8f02000 0x1000>;
+                        interrupts = <0x0 0x2 0x4>;
+                        arm,data-latency = <0x3 0x2 0x2>;
+                        arm,tag-latency = <0x2 0x2 0x2>;
+                        cache-unified;
+                        cache-level = <0x2>;
+                        status = "okay";
+                        xlnx,ip-name = "ps7_pl310";
+                        xlnx,name = "ps7_pl310_0";
+                };
+
+                mc: memory-controller@f8006000 {
+                        phandle = <0x13>;
+                        compatible = "xlnx,zynq-ddrc-a05";
+                        reg = <0xf8006000 0x1000>;
+                        status = "okay";
+                        xlnx,ddr-clk-freq-hz = <0x1fca057e>;
+                        xlnx,ip-name = "ps7_ddrc";
+                        xlnx,has-ecc = <0x0>;
+                        xlnx,name = "ps7_ddrc_0";
+                };
+
+                ocm: sram@fffc0000 {
+                        phandle = <0x4f>;
+                        compatible = "mmio-sram";
+                        reg = <0xfffc0000 0x10000>;
+                        #address-cells = <0x1>;
+                        #size-cells = <0x1>;
+                        ranges = <0x0 0xfffc0000 0x10000>;
+
+                        ocm-sram@0 {
+                                reg = <0x0 0x10000>;
+                        };
+                };
+
+                uart0: serial@e0000000 {
+                        phandle = <0x28>;
+                        compatible = "xlnx,xuartps", "cdns,uart-r1p8";
+                        status = "okay";
+                        clocks = <&clkc 0x17>,
+                         <&clkc 0x28>;
+                        clock-names = "uart_clk", "pclk";
+                        reg = <0xe0000000 0x1000>;
+                        interrupts = <0x0 0x1b 0x4>;
+                        interrupt-parent = <&intc>;
+                        device_type = "serial";
+                        xlnx,clock-freq = <0x5f5e100>;
+                        xlnx,has-modem = <0x0>;
+                        xlnx,ip-name = "ps7_uart";
+                        cts-override;
+                        port-number = <0x0>;
+                        xlnx,uart-clk-freq-hz = <0x5f5e100>;
+                        xlnx,name = "ps7_uart_0";
+                };
+
+                qspi: spi@e000d000 {
+                        phandle = <0x21>;
+                        compatible = "xlnx,zynq-qspi-1.0";
+                        reg = <0xe000d000 0x1000>;
+                        interrupt-parent = <&intc>;
+                        interrupts = <0x0 0x13 0x4>;
+                        clocks = <&clkc 0xa>,
+                         <&clkc 0x2b>;
+                        clock-names = "ref_clk", "pclk";
+                        status = "okay";
+                        #address-cells = <0x1>;
+                        #size-cells = <0x0>;
+                        xlnx,qspi-fbclk = <0x0>;
+                        num-cs = <0x1>;
+                        xlnx,qspi-clk-freq-hz = <0xbebc200>;
+                        xlnx,bus-width = <0x2>;
+                        xlnx,ip-name = "ps7_qspi";
+                        spi-rx-bus-width = <0x4>;
+                        xlnx,connection-mode = <0x0>;
+                        spi-tx-bus-width = <0x4>;
+                        xlnx,clock-freq = <0xbebc200>;
+                        xlnx,fb-clk = <0x0>;
+                        xlnx,qspi-mode = <0x0>;
+                        xlnx,name = "ps7_qspi_0";
+                        xlnx,qspi-bus-width = <0x2>;
+                        is-dual = <0x0>;
+                };
+
+                gem0: ethernet@e000b000 {
+                        phandle = <0x17>;
+                        compatible = "xlnx,zynq-gem", "cdns,gem";
+                        reg = <0xe000b000 0x1000>;
+                        status = "okay";
+                        interrupts = <0x0 0x16 0x4>;
+                        interrupt-parent = <&intc>;
+                        clocks = <&clkc 0x1e>,
+                         <&clkc 0x1e>,
+                         <&clkc 0xd>;
+                        clock-names = "pclk", "hclk", "tx_clk";
+                        #address-cells = <0x1>;
+                        #size-cells = <0x0>;
+                        xlnx,has-mdio = <0x1>;
+                        phy-mode = "rgmii-id";
+                        xlnx,enet-slcr-1000mbps-div0 = <0x8>;
+                        xlnx,enet-slcr-10mbps-div0 = <0x8>;
+                        xlnx,enet-slcr-1000mbps-div1 = <0x1>;
+                        xlnx,enet-slcr-10mbps-div1 = <0x32>;
+                        xlnx,ip-name = "ps7_ethernet";
+                        xlnx,eth-mode = <0x1>;
+                        xlnx,enet-clk-freq-hz = <0x7735940>;
+                        xlnx,enet-slcr-100mbps-div0 = <0x8>;
+                        xlnx,ptp-enet-clock = <0x79dbbf3>;
+                        xlnx,enet-slcr-100mbps-div1 = <0x5>;
+                        xlnx,name = "ps7_ethernet_0";
+                };
+
+                sdhci0: mmc@e0100000 {
+                        phandle = <0x26>;
+                        compatible = "arasan,sdhci-8.9a";
+                        status = "okay";
+                        clock-names = "clk_xin", "clk_ahb";
+                        clocks = <&clkc 0x15>,
+                         <&clkc 0x20>;
+                        interrupt-parent = <&intc>;
+                        interrupts = <0x0 0x18 0x4>;
+                        reg = <0xe0100000 0x1000>;
+                        xlnx,has-power = <0x0>;
+                        xlnx,ip-name = "ps7_sdio";
+                        xlnx,sdio-clk-freq-hz = <0x5f5e100>;
+                        xlnx,has-wp = <0x0>;
+                        xlnx,has-cd = <0x0>;
+                        xlnx,name = "ps7_sd_0";
+                };
+
+                slcr: slcr@f8000000 {
+                        phandle = <0x27>;
+                        bootph-all;
+                        #address-cells = <0x1>;
+                        #size-cells = <0x1>;
+                        compatible = "xlnx,zynq-slcr", "syscon", "simple-mfd";
+                        reg = <0xf8000000 0x1000>;
+                        ranges;
+                        status = "okay";
+                        xlnx,ip-name = "ps7_slcr";
+                        xlnx,name = "ps7_slcr_0";
+
+                        clkc: clkc@100 {
+                                phandle = <0x30>;
+                                bootph-all;
+                                #clock-cells = <0x1>;
+                                compatible = "xlnx,ps7-clkc";
+                                fclk-enable = <0x1>;
+                                clock-output-names = "armpll", "ddrpll", "iopll", "cpu_6or4x", "cpu_3or2x", "cpu_2x", "cpu_1x", "ddr2x", "ddr3x", "dci", "lqspi", "smc", "pcap", "gem0", "gem1", "fclk0", "fclk1", "fclk2", "fclk3", "can0", "can1", "sdio0", "sdio1", "uart0", "uart1", "spi0", "spi1", "dma", "usb0_aper", "usb1_aper", "gem0_aper", "gem1_aper", "sdio0_aper", "sdio1_aper", "spi0_aper", "spi1_aper", "can0_aper", "can1_aper", "i2c0_aper", "i2c1_aper", "uart0_aper", "uart1_aper", "gpio_aper", "lqspi_aper", "smc_aper", "swdt", "dbg_trc", "dbg_apb";
+                                reg = <0x100 0x100>;
+                                ps-clk-frequency = <0x1fca055>;
+                        };
+
+                        rstc: rstc@200 {
+                                phandle = <0x58>;
+                                compatible = "xlnx,zynq-reset";
+                                reg = <0x200 0x48>;
+                                #reset-cells = <0x1>;
+                                syscon = <&slcr>;
+                        };
+
+                        pinctrl0: pinctrl@700 {
+                                phandle = <0x59>;
+                                compatible = "xlnx,pinctrl-zynq";
+                                reg = <0x700 0x200>;
+                                syscon = <&slcr>;
+                        };
+                };
+
+                dmac_s: dma-controller@f8003000 {
+                        phandle = <0x16>;
+                        compatible = "arm,pl330", "arm,primecell";
+                        reg = <0xf8003000 0x1000>;
+                        interrupt-parent = <&intc>;
+                        interrupts = <0x0 0xd 0x4 0x0 0xe 0x4 0x0 0xf 0x4 0x0 0x10 0x4 0x0 0x11 0x4 0x0 0x28 0x4 0x0 0x29 0x4 0x0 0x2a 0x4 0x0 0x2b 0x4>;
+                        #dma-cells = <0x1>;
+                        clocks = <&clkc 0x1b>;
+                        clock-names = "apb_pclk";
+                        status = "okay";
+                        xlnx,ip-name = "ps7_dma";
+                        xlnx,is-secure;
+                        xlnx,name = "ps7_dma_s";
+                };
+
+                devcfg: devcfg@f8007000 {
+                        phandle = <0x14>;
+                        compatible = "xlnx,zynq-devcfg-1.0";
+                        reg = <0xf8007000 0x100>;
+                        interrupt-parent = <&intc>;
+                        interrupts = <0x0 0x8 0x4>;
+                        clocks = <&clkc 0xc>,
+                         <&clkc 0xf>,
+                         <&clkc 0x10>,
+                         <&clkc 0x11>,
+                         <&clkc 0x12>;
+                        clock-names = "ref_clk", "fclk0", "fclk1", "fclk2", "fclk3";
+                        syscon = <&slcr>;
+                        status = "okay";
+                        xlnx,ip-name = "ps7_dev_cfg";
+                        xlnx,name = "ps7_dev_cfg_0";
+                };
+
+                efuse: efuse@f800d000 {
+                        phandle = <0x5a>;
+                        compatible = "xlnx,zynq-efuse";
+                        reg = <0xf800d000 0x20>;
+                };
+
+                global_timer: timer@f8f00200 {
+                        phandle = <0x18>;
+                        compatible = "arm,cortex-a9-global-timer";
+                        reg = <0xf8f00200 0x20>;
+                        interrupts = <0x1 0xb 0x301>;
+                        interrupt-parent = <&intc>;
+                        clocks = <&clkc 0x4>;
+                        status = "okay";
+                        xlnx,ip-name = "ps7_globaltimer";
+                        xlnx,name = "ps7_globaltimer_0";
+                };
+
+                ttc0: timer@f8001000 {
+                        phandle = <0x5b>;
+                        interrupt-parent = <&intc>;
+                        interrupts = <0x0 0xa 0x4 0x0 0xb 0x4 0x0 0xc 0x4>;
+                        compatible = "cdns,ttc";
+                        clocks = <&clkc 0x6>;
+                        reg = <0xf8001000 0x1000>;
+                };
+
+                ttc1: timer@f8002000 {
+                        phandle = <0x5c>;
+                        interrupt-parent = <&intc>;
+                        interrupts = <0x0 0x25 0x4 0x0 0x26 0x4 0x0 0x27 0x4>;
+                        compatible = "cdns,ttc";
+                        clocks = <&clkc 0x6>;
+                        reg = <0xf8002000 0x1000>;
+                };
+
+                scutimer: timer@f8f00600 {
+                        phandle = <0x24>;
+                        bootph-all;
+                        interrupt-parent = <&intc>;
+                        interrupts = <0x1 0xd 0x301>;
+                        compatible = "arm,cortex-a9-twd-timer";
+                        reg = <0xf8f00600 0x20>;
+                        clocks = <&clkc 0x4>;
+                        status = "okay";
+                        xlnx,ip-name = "ps7_scutimer";
+                        xlnx,name = "ps7_scutimer_0";
+                };
+
+                scuwdt: scuwatchdog@f8f00620 {
+                        phandle = <0x25>;
+                        interrupt-parent = <&intc>;
+                        interrupts = <0x1 0xe 0x4>;
+                        compatible = "xlnx,ps7-scuwdt-1.00.a";
+                        reg = <0xf8f00620 0xe0>;
+                        status = "okay";
+                        xlnx,ip-name = "ps7_scuwdt";
+                        xlnx,name = "ps7_scuwdt_0";
+                };
+
+                usb0: usb@e0002000 {
+                        phandle = <0x29>;
+                        compatible = "xlnx,zynq-usb-2.20a", "chipidea,usb2";
+                        status = "okay";
+                        clocks = <&clkc 0x1c>;
+                        interrupt-parent = <&intc>;
+                        interrupts = <0x0 0x15 0x4>;
+                        reg = <0xe0002000 0x1000>;
+                        phy_type = "ulpi";
+                        xlnx,usb-reset = "MIO , 46";
+                        xlnx,ip-name = "ps7_usb";
+                        xlnx,enable-superspeed = <0x0>;
+                        usb-reset = <0x19 0x2e 0x0>;
+                        xlnx,name = "ps7_usb_0";
+                };
+
+                watchdog0: watchdog@f8005000 {
+                        phandle = <0x5e>;
+                        clocks = <&clkc 0x2d>;
+                        compatible = "cdns,wdt-r1p2";
+                        interrupt-parent = <&intc>;
+                        interrupts = <0x0 0x9 0x1>;
+                        reg = <0xf8005000 0x1000>;
+                        timeout-sec = <0xa>;
+                };
+
+                coresight: coresight@f8800000 {
+                        phandle = <0x12>;
+                        compatible = "xlnx,ps7-coresight-comp-1.00.a";
+                        status = "okay";
+                        reg = <0xf8800000 0x100000>;
+                        xlnx,ip-name = "ps7_coresight_comp";
+                        xlnx,name = "ps7_coresight_comp_0";
+                };
+
+                etb@f8801000 {
+                        compatible = "arm,coresight-etb10", "arm,primecell";
+                        reg = <0xf8801000 0x1000>;
+                        clocks = <&clkc 0x1b>,
+                         <&clkc 0x2e>,
+                         <&clkc 0x2f>;
+                        clock-names = "apb_pclk", "dbg_trc", "dbg_apb";
+
+                        in-ports {
+
+                                port {
+
+                                        etb_in_port: endpoint {
+                                                phandle = <0x33>;
+                                                remote-endpoint = <&replicator_out_port1>;
+                                        };
+                                };
+                        };
+                };
+
+                tpiu@f8803000 {
+                        compatible = "arm,coresight-tpiu", "arm,primecell";
+                        reg = <0xf8803000 0x1000>;
+                        clocks = <&clkc 0x1b>,
+                         <&clkc 0x2e>,
+                         <&clkc 0x2f>;
+                        clock-names = "apb_pclk", "dbg_trc", "dbg_apb";
+
+                        in-ports {
+
+                                port {
+
+                                        tpiu_in_port: endpoint {
+                                                phandle = <0x32>;
+                                                remote-endpoint = <&replicator_out_port0>;
+                                        };
+                                };
+                        };
+                };
+
+                funnel@f8804000 {
+                        compatible = "arm,coresight-static-funnel", "arm,primecell";
+                        reg = <0xf8804000 0x1000>;
+                        clocks = <&clkc 0x1b>,
+                         <&clkc 0x2e>,
+                         <&clkc 0x2f>;
+                        clock-names = "apb_pclk", "dbg_trc", "dbg_apb";
+
+                        out-ports {
+
+                                port {
+
+                                        funnel_out_port: endpoint {
+                                                phandle = <0x34>;
+                                                remote-endpoint = <&replicator_in_port0>;
+                                        };
+                                };
+                        };
+
+                        in-ports {
+                                #address-cells = <0x1>;
+                                #size-cells = <0x0>;
+
+                                port@0 {
+                                        reg = <0x0>;
+
+                                        funnel0_in_port0: endpoint {
+                                                phandle = <0x3b>;
+                                                remote-endpoint = <&ptm0_out_port>;
+                                        };
+                                };
+
+                                port@1 {
+                                        reg = <0x1>;
+
+                                        funnel0_in_port1: endpoint {
+                                                phandle = <0x3d>;
+                                                remote-endpoint = <&ptm1_out_port>;
+                                        };
+                                };
+
+                                port@2 {
+                                        reg = <0x2>;
+                                };
+                        };
+                };
+
+                ptm@f889c000 {
+                        compatible = "arm,coresight-etm3x", "arm,primecell";
+                        reg = <0xf889c000 0x1000>;
+                        clocks = <&clkc 0x1b>,
+                         <&clkc 0x2e>,
+                         <&clkc 0x2f>;
+                        clock-names = "apb_pclk", "dbg_trc", "dbg_apb";
+                        cpu = <&ps7_cortexa9_0>;
+
+                        out-ports {
+
+                                port {
+
+                                        ptm0_out_port: endpoint {
+                                                phandle = <0x38>;
+                                                remote-endpoint = <&funnel0_in_port0>;
+                                        };
+                                };
+                        };
+                };
+
+                ptm@f889d000 {
+                        compatible = "arm,coresight-etm3x", "arm,primecell";
+                        reg = <0xf889d000 0x1000>;
+                        clocks = <&clkc 0x1b>,
+                         <&clkc 0x2e>,
+                         <&clkc 0x2f>;
+                        clock-names = "apb_pclk", "dbg_trc", "dbg_apb";
+                        cpu = <&ps7_cortexa9_1>;
+
+                        out-ports {
+
+                                port {
+
+                                        ptm1_out_port: endpoint {
+                                                phandle = <0x39>;
+                                                remote-endpoint = <&funnel0_in_port1>;
+                                        };
+                                };
+                        };
+                };
+
+                ps7_pmu_0: ps7_pmu@f8891000 {
+                        phandle = <0x20>;
+                        compatible = "xlnx,ps7-pmu-1.00.a";
+                        status = "okay";
+                        xlnx,ip-name = "ps7_pmu";
+                        reg = <0xf8891000 0x1000 0xf8893000 0x1000>;
+                        xlnx,name = "ps7_pmu_0";
+                };
+
+                ps7_ocmc_0: ps7_ocmc@f800c000 {
+                        phandle = <0x1f>;
+                        compatible = "xlnx,ps7-ocmc-1.00.a";
+                        status = "okay";
+                        xlnx,ip-name = "ps7_ocmc";
+                        reg = <0xf800c000 0x1000>;
+                        xlnx,name = "ps7_ocmc_0";
+                };
+
+                ps7_gpv_0: ps7_gpv@f8900000 {
+                        phandle = <0x1a>;
+                        compatible = "xlnx,ps7-gpv-1.00.a";
+                        status = "okay";
+                        xlnx,ip-name = "ps7_gpv";
+                        reg = <0xf8900000 0x100000>;
+                        xlnx,name = "ps7_gpv_0";
+                };
+
+                ps7_scuc_0: ps7_scuc@f8f00000 {
+                        phandle = <0x23>;
+                        compatible = "xlnx,ps7-scuc-1.00.a";
+                        status = "okay";
+                        xlnx,ip-name = "ps7_scuc";
+                        reg = <0xf8f00000 0xfd>;
+                        xlnx,name = "ps7_scuc_0";
+                };
+
+                ps7_iop_bus_config_0: ps7_iop_bus_config@e0200000 {
+                        phandle = <0x1d>;
+                        compatible = "xlnx,ps7-iop-bus-config-1.00.a";
+                        status = "okay";
+                        xlnx,ip-name = "ps7_iop_bus_config";
+                        reg = <0xe0200000 0x1000>;
+                        xlnx,name = "ps7_iop_bus_config_0";
+                };
+
+                ps7_dma_ns: ps7_dma@f8004000 {
+                        phandle = <0x15>;
+                        compatible = "xlnx,ps7-dma-1.00.a";
+                        status = "okay";
+                        xlnx,ip-name = "ps7_dma";
+                        xlnx,is-secure;
+                        reg = <0xf8004000 0x1000>;
+                        xlnx,name = "ps7_dma_ns";
+                };
+
+                ps7_afi_0: ps7_afi@f8008000 {
+                        phandle = <0xe>;
+                        compatible = "xlnx,ps7-afi-1.00.a";
+                        status = "okay";
+                        xlnx,ip-name = "ps7_afi";
+                        reg = <0xf8008000 0x1000>;
+                        xlnx,name = "ps7_afi_0";
+                };
+
+                ps7_afi_1: ps7_afi@f8009000 {
+                        phandle = <0xf>;
+                        compatible = "xlnx,ps7-afi-1.00.a";
+                        status = "okay";
+                        xlnx,ip-name = "ps7_afi";
+                        reg = <0xf8009000 0x1000>;
+                        xlnx,name = "ps7_afi_1";
+                };
+
+                ps7_afi_2: ps7_afi@f800a000 {
+                        phandle = <0x10>;
+                        compatible = "xlnx,ps7-afi-1.00.a";
+                        status = "okay";
+                        xlnx,ip-name = "ps7_afi";
+                        reg = <0xf800a000 0x1000>;
+                        xlnx,name = "ps7_afi_2";
+                };
+
+                ps7_afi_3: ps7_afi@f800b000 {
+                        phandle = <0x11>;
+                        compatible = "xlnx,ps7-afi-1.00.a";
+                        status = "okay";
+                        xlnx,ip-name = "ps7_afi";
+                        reg = <0xf800b000 0x1000>;
+                        xlnx,name = "ps7_afi_3";
+                };
+
+                ps7_qspi_linear_0: ps7_qspi_linear@fc000000 {
+                        phandle = <0x64>;
+                        reg = <0xfc000000 0x1000000>;
+                };
+        };
+
+        amba_pl: amba_pl {
+                phandle = <0x65>;
+                ranges;
+                compatible = "simple-bus";
+                #address-cells = <0x1>;
+                #size-cells = <0x1>;
+                firmware-name = "pz7020_ov5640_usb_fix_hw.bit.bin";
+
+                clocking0: clocking0 {
+                        phandle = <0x66>;
+                        compatible = "xlnx,fclk";
+                        assigned-clocks = <&clkc 0xf>;
+                        assigned-clock-rates = <0x5f5e100>;
+                        #clock-cells = <0x0>;
+                        clock-output-names = "fabric_clk";
+                        clocks = <&clkc 0xf>;
+                };
+
+                misc_clk_1: misc_clk_1 {
+                        phandle = <0x46>;
+                        compatible = "fixed-clock";
+                        clock-frequency = <0x4692680>;
+                        #clock-cells = <0x0>;
+                };
+
+                misc_clk_0: misc_clk_0 {
+                        phandle = <0x3e>;
+                        compatible = "fixed-clock";
+                        clock-frequency = <0xbebc200>;
+                        #clock-cells = <0x0>;
+                };
+
+                cam_reset_gpio: gpio@41200000 {
+                        phandle = <0x5>;
+                        xlnx,gpio-board-interface = "Custom";
+                        compatible = "xlnx,axi-gpio-2.0", "xlnx,xps-gpio-1.00.a";
+                        xlnx,all-outputs = <0x1>;
+                        #gpio-cells = <0x2>;
+                        xlnx,gpio-width = <0x1>;
+                        xlnx,dout-default = <0x0>;
+                        xlnx,is-dual = <0x0>;
+                        xlnx,ip-name = "axi_gpio";
+                        xlnx,tri-default-2 = <0xffffffff>;
+                        reg = <0x41200000 0x10000>;
+                        xlnx,all-inputs-2 = <0x0>;
+                        clocks = <&clkc 0xf>;
+                        xlnx,all-outputs-2 = <0x0>;
+                        gpio-controller;
+                        device_type = "gpio";
+                        xlnx,interrupt-present = <0x0>;
+                        xlnx,gpio2-board-interface = "Custom";
+                        xlnx,edk-iptype = "PERIPHERAL";
+                        xlnx,dout-default-2 = <0x0>;
+                        status = "okay";
+                        xlnx,gpio2-width = <0x20>;
+                        clock-names = "s_axi_aclk";
+                        xlnx,tri-default = <0xffffffff>;
+                        xlnx,name = "cam_reset_gpio";
+                        xlnx,all-inputs = <0x0>;
+                };
+
+                csi_reset_gpio: gpio@41210000 {
+                        phandle = <0x6>;
+                        xlnx,gpio-board-interface = "Custom";
+                        compatible = "xlnx,axi-gpio-2.0", "xlnx,xps-gpio-1.00.a";
+                        xlnx,all-outputs = <0x1>;
+                        #gpio-cells = <0x2>;
+                        xlnx,gpio-width = <0x1>;
+                        xlnx,dout-default = <0x0>;
+                        xlnx,is-dual = <0x0>;
+                        xlnx,ip-name = "axi_gpio";
+                        xlnx,tri-default-2 = <0xffffffff>;
+                        reg = <0x41210000 0x10000>;
+                        xlnx,all-inputs-2 = <0x0>;
+                        clocks = <&clkc 0xf>;
+                        xlnx,all-outputs-2 = <0x0>;
+                        gpio-controller;
+                        device_type = "gpio";
+                        xlnx,interrupt-present = <0x0>;
+                        xlnx,gpio2-board-interface = "Custom";
+                        xlnx,edk-iptype = "PERIPHERAL";
+                        xlnx,dout-default-2 = <0x0>;
+                        status = "okay";
+                        xlnx,gpio2-width = <0x20>;
+                        clock-names = "s_axi_aclk";
+                        xlnx,tri-default = <0xffffffff>;
+                        xlnx,name = "csi_reset_gpio";
+                        xlnx,all-inputs = <0x0>;
+                };
+
+                mipi_csi2_rx_subsystem_0: mipi_csi2_rx_subsystem@43c00000 {
+                        phandle = <0x8>;
+                        xlnx,data-lane2-byte = "All_Byte";
+                        xlnx,dpy-en-reg-if = <0x0>;
+                        xlnx,cmn-vc = <0x0>;
+                        xlnx,dphy-lanes = <0x2>;
+                        xlnx,ip-name = "mipi_csi2_rx_subsystem";
+                        reg = <0x43c00000 0x10000>;
+                        xlnx,vfb-tu-width = <0x1>;
+                        xlnx,ppc = <0x1>;
+                        xlnx,csi-buf-depth = <0x800>;
+                        xlnx,exdes-fmc = "LI-IMX274MIPI-FMC , V1.0 , Single , Sensor";
+                        xlnx,supportlevel = <0x1>;
+                        xlnx,clk-lane-io-loc-name = "None";
+                        xlnx,max-lanes = <0x2>;
+                        xlnx,clk-lane-io-loc = "None";
+                        xlnx,esc-timeout = <0x6400>;
+                        interrupt-names = "csirxss_csi_irq";
+                        xlnx,cmn-inc-vfb;
+                        xlnx,axis-tuser-width = <0x60>;
+                        compatible = "xlnx,mipi-csi2-rx-subsystem-6.0", "xlnx,mipi-csi2-rx-subsystem-5.0";
+                        xlnx,is-7series;
+                        xlnx,idly-tap = <0x1>;
+                        xlnx,cmn-num-pixels = <0x1>;
+                        xlnx,cmn-proj-family = <0x0>;
+                        xlnx,csi2rx-dbg = <0x0>;
+                        xlnx,fifo-rd-en-control;
+                        xlnx,vfb;
+                        interrupt-parent = <&intc>;
+                        xlnx,data-lane1-io-loc-name = "None";
+                        xlnx,hs-timeout = <0x10005>;
+                        xlnx,data-lane3-io-loc-name = "None";
+                        xlnx,ext-mmcm = <0x0>;
+                        xlnx,data-lane1-byte = "All_Byte";
+                        xlnx,master-riu;
+                        xlnx,cal-mode = "NONE";
+                        xlnx,mipi-rx-phy-mode = <0x1>;
+                        status = "okay";
+                        xlnx,data-lane0-io-position = <0x2>;
+                        xlnx,exdes-board = "SP701";
+                        video-reset-gpios = <&csi_reset_gpio 0x0 0x1>;
+                        xlnx,data-lane2-io-position = <0x6>;
+                        xlnx,en-vcx = <0x0>;
+                        xlnx,name = "mipi_csi2_rx_subsystem_0";
+                        xlnx,csi-emb-non-img = <0x0>;
+                        interrupts = <0x0 0x1e 0x4>;
+                        xlnx,dphyrx-board-interface = "Custom";
+                        xlnx,data-lane3-io-loc = "None";
+                        xlnx,clock-mask = <0x25>;
+                        xlnx,hs-settle-ns = <0x97>;
+                        xlnx,io-type = <0x0>;
+                        clocks = <&misc_clk_0>,
+                         <&clkc 0xf>,
+                         <&clkc 0xf>;
+                        xlnx,data-lane2-io-loc = "None";
+                        xlnx,mipi-slv-int = <0x0>;
+                        xlnx,cmn-fifo-rd-en-cntrl;
+                        xlnx,data-lane3-byte = "All_Byte";
+                        xlnx,stretch-line-rate = <0x1194>;
+                        xlnx,phy-mode = "DPHY";
+                        xlnx,axis-tdest-width = <0x4>;
+                        xlnx,en-csi-v2 = <0x0>;
+                        xlnx,edk-iptype = "PERIPHERAL";
+                        xlnx,init = <0x186a0>;
+                        xlnx,cmn-pxl-format = <0x2a>;
+                        xlnx,int-qor-check = <0x0>;
+                        clock-names = "dphy_clk_200M", "lite_aclk", "video_aclk";
+                        xlnx,data-lane1-io-loc = "None";
+                        xlnx,data-lane0-byte = "All_Byte";
+                        xlnx,ooc-vid-clk = <0x65b710>;
+                        csirx-present = <0x1>;
+                        xlnx,yuv420-buf-dpth = <0x80>;
+                        xlnx,hp-io-bank-selection = <0x40>;
+                        xlnx,idly-group-name = "mipi_csi2rx_idly_group";
+                        xlnx,lprx-disable-extport = <0x0>;
+                        csirx-connected = <&mipi_csi2_rx_subsystem_0_rx>;
+                        xlnx,highaddr = <0x43c0ffff>;
+                        xlnx,enable-shim-flop = <0x0>;
+                        xlnx,cmn-num-lanes = <0x2>;
+                        xlnx,exdes-config = "MIPI_Video_Pipe_Camera_to_Display";
+                        xlnx,exdesboard-version = <0x2>;
+                        xlnx,dphy-preset = "CSI2RX_XLNX";
+                        xlnx,data-lane0-io-loc-name = "None";
+                        xlnx,csi-pxl-format = <0x2a>;
+                        xlnx,clk-lane-io-position = <0x0>;
+                        xlnx,data-lane2-io-loc-name = "None";
+                        xlnx,data-lane0-io-loc = "None";
+                        xlnx,inc-phy;
+                        xlnx,hs-line-rate = <0x250>;
+                        xlnx,dpy-line-rate = <0x250>;
+                        xlnx,csi-en-crc = <0x1>;
+                        xlnx,axis-tdata-width = <0x20>;
+                        xlnx,csi-controller-reg-if;
+                        xlnx,data-lane1-io-position = <0x4>;
+                        xlnx,dphy-mode = "SLAVE";
+                        xlnx,data-lane3-io-position = <0x8>;
+
+                        mipi_csi_portsmipi_csi2_rx_subsystem_0: ports {
+                                phandle = <0x68>;
+                                #address-cells = <0x1>;
+                                #size-cells = <0x0>;
+
+                                mipi_csi_port1mipi_csi2_rx_subsystem_0: port@1 {
+                                        phandle = <0x69>;
+                                        xlnx,video-width = <0x8>;
+                                        reg = <0x1>;
+                                        xlnx,video-format = <0xc>;
+                                        xlnx,cfa-pattern = "rggb";
+
+                                        mipi_csi2_rx_subsystem_0csi_dest: endpoint {
+                                                phandle = <0x47>;
+                                                remote-endpoint = <&csi_destmipi_csi2_rx_subsystem_0>;
+                                        };
+                                };
+
+                                mipi_csi_port0mipi_csi2_rx_subsystem_0: port@0 {
+                                        phandle = <0x6a>;
+                                        xlnx,video-width = <0x8>;
+                                        reg = <0x0>;
+                                        xlnx,video-format = <0xc>;
+                                        xlnx,cfa-pattern = "rggb";
+
+                                        mipi_csi_inmipi_csi2_rx_subsystem_0: endpoint {
+                                                phandle = <0x6b>;
+                                                data-lanes = <0x1 0x2>;
+                                        };
+                                };
+                        };
+                };
+
+                v_demosaic_0: v_demosaic@43c10000 {
+                        phandle = <0x9>;
+                        interrupts = <0x0 0x1f 0x4>;
+                        compatible = "xlnx,v-demosaic-1.1", "xlnx,v-demosaic";
+                        xlnx,max-width = <0x780>;
+                        reset-gpios = <&video_reset_gpio 0x0 0x1>;
+                        xlnx,max-height = <0x438>;
+                        interrupt-parent = <&intc>;
+                        xlnx,max-rows = <0x438>;
+                        xlnx,use-uram = <0x0>;
+                        xlnx,ip-name = "v_demosaic";
+                        reg = <0x43c10000 0x10000>;
+                        clocks = <&clkc 0xf>;
+                        xlnx,s-axi-ctrl-addr-width = <0x6>;
+                        xlnx,enable-zipper-removal;
+                        xlnx,samples-per-clock = <0x1>;
+                        xlnx,max-data-width = <0x8>;
+                        xlnx,edk-iptype = "PERIPHERAL";
+                        xlnx,max-cols = <0x780>;
+                        status = "okay";
+                        clock-names = "ap_clk";
+                        xlnx,algorithm = <0x0>;
+                        interrupt-names = "interrupt";
+                        xlnx,s-axi-ctrl-data-width = <0x20>;
+                        xlnx,name = "v_demosaic_0";
+
+                        demosaic_portsv_demosaic_0: ports {
+                                phandle = <0x6c>;
+                                #address-cells = <0x1>;
+                                #size-cells = <0x0>;
+
+                                demosaic_port1v_demosaic_0: port@1 {
+                                        phandle = <0x6d>;
+                                        reg = <0x1>;
+                                };
+
+                                demosaic_port0v_demosaic_0: port@0 {
+                                        phandle = <0x6e>;
+                                        reg = <0x0>;
+
+                                        v_demosaic_0csi_dest: endpoint {
+                                                phandle = <0x48>;
+                                                remote-endpoint = <&csi_destv_demosaic_0>;
+                                        };
+                                };
+                        };
+                };
+
+                v_frmbuf_wr_0: v_frmbuf_wr@43c20000 {
+                        phandle = <0xa>;
+                        xlnx,has-y-uv8 = <0x0>;
+                        reset-gpios = <&video_reset_gpio 0x3 0x1>;
+                        xlnx,max-height = <0x438>;
+                        xlnx,has-y10-l16le = <0x0>;
+                        xlnx,has-bgra8 = <0x0>;
+                        xlnx,has-rgba8 = <0x0>;
+                        xlnx,ip-name = "v_frmbuf_wr";
+                        xlnx,has-y12-m16le = <0x0>;
+                        reg = <0x43c20000 0x10000>;
+                        xlnx,s-axi-ctrl-addr-width = <0x7>;
+                        xlnx,pixels-per-clock = <0x1>;
+                        xlnx,samples-per-clock = <0x1>;
+                        xlnx,max-nr-planes = <0x3>;
+                        xlnx,has-bgr8 = <0x1>;
+                        xlnx,has-rgb8 = <0x1>;
+                        xlnx,has-y-uv8-420 = <0x1>;
+                        xlnx,has-yuyv8 = <0x0>;
+                        xlnx,has-y-u-v8 = <0x0>;
+                        xlnx,has-y-uv10-420-l16le = <0x0>;
+                        interrupt-names = "interrupt";
+                        xlnx,has-y-uv12-420-m16le = <0x0>;
+                        compatible = "xlnx,v-frmbuf-wr-3.1", "xlnx,v-frmbuf-wr-v3.0", "xlnx,axi-frmbuf-wr-v2.2";
+                        xlnx,max-width = <0x780>;
+                        xlnx,has-rgb16 = <0x0>;
+                        xlnx,vid-formats = "rgb888", "bgr888", "xbgr8888", "xrgb8888", "vuy888", "xvuy8888", "nv12";
+                        xlnx,has-bgrx8 = <0x1>;
+                        xlnx,has-rgbx8 = <0x1>;
+                        xlnx,has-y-uv10-l16le = <0x0>;
+                        xlnx,has-rgbx10 = <0x0>;
+                        interrupt-parent = <&intc>;
+                        xlnx,aximm-num-outstanding = <0x4>;
+                        xlnx,has-uyvy8 = <0x0>;
+                        xlnx,use-uram = <0x0>;
+                        xlnx,has-y-uv12-m16le = <0x0>;
+                        xlnx,has-rgbx12 = <0x0>;
+                        xlnx,aximm-burst-length = <0x10>;
+                        xlnx,aximm-addr-width = <0x20>;
+                        xlnx,has-y-u-v10-m16le = <0x0>;
+                        xlnx,has-y-u-v12-l16le = <0x0>;
+                        xlnx,video-width = <0x8>;
+                        xlnx,max-cols = <0x780>;
+                        xlnx,has-yuv8 = <0x1>;
+                        xlnx,has-yuva8 = <0x0>;
+                        status = "okay";
+                        xlnx,has-y-uv10-420 = <0x0>;
+                        xlnx,has-y-uv12-420 = <0x0>;
+                        xlnx,name = "v_frmbuf_wr_0";
+                        interrupts = <0x0 0x1d 0x4>;
+                        xlnx,has-y10 = <0x0>;
+                        xlnx,has-y-uv16-420 = <0x0>;
+                        xlnx,has-y10-m16le = <0x0>;
+                        xlnx,has-y12 = <0x0>;
+                        xlnx,has-y12-l16le = <0x0>;
+                        xlnx,has-alpha = <0x0>;
+                        xlnx,has-y-u-v10 = <0x0>;
+                        clocks = <&clkc 0xf>;
+                        xlnx,has-y16 = <0x0>;
+                        xlnx,dma-align = <0x8>;
+                        xlnx,has-y-u-v12 = <0x0>;
+                        xlnx,has-yuv16 = <0x0>;
+                        xlnx,edk-iptype = "PERIPHERAL";
+                        xlnx,has-interlaced = <0x0>;
+                        xlnx,is-tile-format = <0x0>;
+                        xlnx,has-yuvx8 = <0x1>;
+                        xlnx,dma-addr-width = <0x20>;
+                        clock-names = "ap_clk";
+                        xlnx,s-axi-ctrl-data-width = <0x20>;
+                        xlnx,has-y-uv10-420-m16le = <0x0>;
+                        xlnx,has-y-uv12-420-l16le = <0x0>;
+                        xlnx,has-y8 = <0x0>;
+                        xlnx,has-y-uv10 = <0x0>;
+                        xlnx,has-y-uv10-m16le = <0x0>;
+                        xlnx,has-y-uv12 = <0x0>;
+                        xlnx,max-rows = <0x438>;
+                        xlnx,has-yuvx10 = <0x0>;
+                        xlnx,has-y-uv12-l16le = <0x0>;
+                        #dma-cells = <0x1>;
+                        xlnx,has-yuvx12 = <0x0>;
+                        xlnx,has-y-uv16 = <0x0>;
+                        xlnx,has-y-u-v10-l16le = <0x0>;
+                        xlnx,max-data-width = <0x8>;
+                        xlnx,has-y-u-v8-420 = <0x0>;
+                        xlnx,has-y-u-v12-m16le = <0x0>;
+                        xlnx,num-video-components = <0x3>;
+                        xlnx,aximm-data-width = <0x40>;
+                };
+
+                v_gamma_lut_0: v_gamma_lut@43c30000 {
+                        phandle = <0xb>;
+                        interrupts = <0x0 0x20 0x4>;
+                        compatible = "xlnx,v-gamma-lut-1.1", "xlnx,v-gamma-lut";
+                        xlnx,max-width = <0x780>;
+                        reset-gpios = <&video_reset_gpio 0x1 0x1>;
+                        xlnx,max-height = <0x438>;
+                        interrupt-parent = <&intc>;
+                        xlnx,max-rows = <0x438>;
+                        xlnx,ip-name = "v_gamma_lut";
+                        reg = <0x43c30000 0x10000>;
+                        clocks = <&clkc 0xf>;
+                        xlnx,s-axi-ctrl-addr-width = <0xd>;
+                        xlnx,max-data-width = <0x8>;
+                        xlnx,samples-per-clock = <0x1>;
+                        xlnx,edk-iptype = "PERIPHERAL";
+                        xlnx,max-cols = <0x780>;
+                        status = "okay";
+                        clock-names = "ap_clk";
+                        interrupt-names = "interrupt";
+                        xlnx,s-axi-ctrl-data-width = <0x20>;
+                        xlnx,name = "v_gamma_lut_0";
+
+                        gamma_portsv_gamma_lut_0: ports {
+                                phandle = <0x6f>;
+                                #address-cells = <0x1>;
+                                #size-cells = <0x0>;
+
+                                gamma_port1v_gamma_lut_0: port@1 {
+                                        phandle = <0x70>;
+                                        xlnx,video-width = <0x8>;
+                                        reg = <0x1>;
+
+                                        gamma_outv_gamma_lut_0: endpoint {
+                                                phandle = <0x43>;
+                                                remote-endpoint = <&v_proc_ss_cscv_gamma_lut_0>;
+                                        };
+                                };
+
+                                gamma_port0v_gamma_lut_0: port@0 {
+                                        phandle = <0x71>;
+                                        xlnx,video-width = <0x8>;
+                                        reg = <0x0>;
+                                };
+                        };
+                };
+
+                v_proc_ss_csc: v_proc_ss@43c40000 {
+                        phandle = <0xc>;
+                        xlnx,v-chroma-taps = <0x4>;
+                        hcrsmplr-present = <0x0>;
+                        xlnx,h-chroma-algorithm = <0x2>;
+                        csc-connected = <&v_proc_ss_csc_csc>;
+                        reset-gpios = <&video_reset_gpio 0x2 0x1>;
+                        xlnx,max-height = <0x438>;
+                        rstaxis-present = <0x0>;
+                        vscale-present = <0x0>;
+                        xlnx,ip-name = "v_proc_ss";
+                        xlnx,enable-interlaced;
+                        hscale-present = <0x0>;
+                        reg = <0x43c40000 0x10000>;
+                        xlnx,deint-motion-adaptive;
+                        xlnx,h-scaler-taps = <0x6>;
+                        deint-present = <0x0>;
+                        xlnx,topology = <0x3>;
+                        xlnx,csc-use-uram = <0x0>;
+                        xlnx,chroma-algorithm = <0x2>;
+                        xlnx,deint-use-uram = <0x0>;
+                        compatible = "xlnx,v-proc-ss-2.3", "xlnx,v-vpss-csc";
+                        xlnx,csc-enable-window = "true";
+                        xlnx,max-width = <0x780>;
+                        xlnx,aximm-num-outstanding = <0x10>;
+                        xlnx,vdma-aximm-addr-width = <0x20>;
+                        xlnx,vcresample-use-uram = <0x0>;
+                        xlnx,use-uram = <0x0>;
+                        xlnx,aximm-burst-length = <0x10>;
+                        xlnx,aximm-addr-width = <0x20>;
+                        xlnx,v-scaler-taps = <0x6>;
+                        xlnx,scaler-enable-422;
+                        xlnx,video-width = <0x8>;
+                        xlnx,max-cols = <0x780>;
+                        xlnx,colorspace-support = <0x0>;
+                        status = "okay";
+                        xlnx,read-fifo-depth = <0x80>;
+                        vdma-present = <0x0>;
+                        xlnx,name = "v_proc_ss_csc";
+                        xlnx,csc-enable-422;
+                        xlnx,scaler-algorithm = <0x2>;
+                        xlnx,v-scaler-phases = <0x40>;
+                        clocks = <&clkc 0xf>;
+                        xlnx,edk-iptype = "PERIPHERAL";
+                        rstaximm-present = <0x0>;
+                        lbox-present = <0x0>;
+                        clock-names = "aclk";
+                        router-present = <0x0>;
+                        xlnx,highaddr = <0x43c4ffff>;
+                        xlnx,h-chroma-taps = <0x4>;
+                        xlnx,max-rows = <0x438>;
+                        xlnx,scaler-use-uram = <0x0>;
+                        xlnx,h-scaler-phases = <0x40>;
+                        xlnx,max-data-width = <0x8>;
+                        xlnx,enable-dma;
+                        xlnx,write-fifo-depth = <0x80>;
+                        xlnx,num-video-components = <0x3>;
+                        xlnx,aximm-data-width = <0x40>;
+                        xlnx,samples-per-clk = <0x1>;
+                        xlnx,v-chroma-algorithm = <0x2>;
+                        csc-present = <0x1>;
+
+                        csc_portsv_proc_ss_csc: ports {
+                                phandle = <0x72>;
+                                #address-cells = <0x1>;
+                                #size-cells = <0x0>;
+
+                                csc_port1v_proc_ss_csc: port@1 {
+                                        phandle = <0x73>;
+                                        xlnx,video-width = <0x8>;
+                                        reg = <0x1>;
+                                        xlnx,video-format = <0x3>;
+
+                                        csc_outv_proc_ss_csc: endpoint {
+                                                phandle = <0x45>;
+                                                remote-endpoint = <&v_proc_ss_scalerv_proc_ss_csc>;
+                                        };
+                                };
+
+                                csc_port0v_proc_ss_csc: port@0 {
+                                        phandle = <0x74>;
+                                        xlnx,video-width = <0x8>;
+                                        reg = <0x0>;
+                                        xlnx,video-format = <0x3>;
+
+                                        v_proc_ss_cscv_gamma_lut_0: endpoint {
+                                                phandle = <0x41>;
+                                                remote-endpoint = <&gamma_outv_gamma_lut_0>;
+                                        };
+                                };
+                        };
+                };
+
+                v_proc_ss_scaler: v_proc_ss@43c80000 {
+                        phandle = <0xd>;
+                        xlnx,v-chroma-taps = <0x4>;
+                        xlnx,h-chroma-algorithm = <0x2>;
+                        hcrsmplr-present = <0x0>;
+                        reset-gpios = <&video_reset_gpio 0x4 0x1>;
+                        xlnx,max-height = <0x438>;
+                        rstaxis-present = <0x1>;
+                        vscale-present = <0x1>;
+                        xlnx,ip-name = "v_proc_ss";
+                        xlnx,enable-interlaced;
+                        hscale-present = <0x1>;
+                        reg = <0x43c80000 0x40000>;
+                        xlnx,deint-motion-adaptive;
+                        xlnx,num-hori-taps = <0x6>;
+                        xlnx,h-scaler-taps = <0x6>;
+                        deint-present = <0x0>;
+                        xlnx,topology = <0x0>;
+                        xlnx,csc-use-uram = <0x0>;
+                        xlnx,chroma-algorithm = <0x2>;
+                        xlnx,deint-use-uram = <0x0>;
+                        compatible = "xlnx,v-proc-ss-2.3", "xlnx,v-vpss-scaler-2.2";
+                        xlnx,csc-enable-window = "true";
+                        xlnx,max-width = <0x780>;
+                        xlnx,aximm-num-outstanding = <0x10>;
+                        xlnx,vdma-aximm-addr-width = <0x20>;
+                        xlnx,vcresample-use-uram = <0x0>;
+                        xlnx,use-uram = <0x0>;
+                        rstaxis-connected = <&v_proc_ss_scaler_reset_sel_axis>;
+                        vscale-connected = <&v_proc_ss_scaler_vsc>;
+                        xlnx,aximm-burst-length = <0x10>;
+                        xlnx,aximm-addr-width = <0x20>;
+                        xlnx,v-scaler-taps = <0x6>;
+                        xlnx,scaler-enable-422;
+                        xlnx,video-width = <0x8>;
+                        xlnx,max-cols = <0x780>;
+                        xlnx,colorspace-support = <0x0>;
+                        status = "okay";
+                        xlnx,read-fifo-depth = <0x80>;
+                        vdma-present = <0x0>;
+                        xlnx,name = "v_proc_ss_scaler";
+                        xlnx,csc-enable-422 = "true";
+                        xlnx,num-vert-taps = <0x6>;
+                        xlnx,pix-per-clk = <0x1>;
+                        xlnx,enable-csc = "false";
+                        xlnx,scaler-algorithm = <0x2>;
+                        xlnx,v-scaler-phases = <0x40>;
+                        clocks = <&clkc 0xf>,
+                         <&clkc 0xf>;
+                        xlnx,max-num-phases = <0x40>;
+                        xlnx,edk-iptype = "PERIPHERAL";
+                        lbox-present = <0x0>;
+                        clock-names = "aclk_axis", "aclk_ctrl";
+                        router-present = <0x0>;
+                        xlnx,highaddr = <0x43cbffff>;
+                        xlnx,h-chroma-taps = <0x4>;
+                        xlnx,max-rows = <0x438>;
+                        xlnx,scaler-use-uram = <0x0>;
+                        xlnx,h-scaler-phases = <0x40>;
+                        hscale-connected = <&v_proc_ss_scaler_hsc>;
+                        xlnx,max-data-width = <0x8>;
+                        xlnx,enable-dma;
+                        xlnx,write-fifo-depth = <0x80>;
+                        xlnx,num-video-components = <0x3>;
+                        xlnx,aximm-data-width = <0x40>;
+                        xlnx,samples-per-clk = <0x1>;
+                        xlnx,v-chroma-algorithm = <0x2>;
+                        csc-present = <0x0>;
+
+                        scaler_portsv_proc_ss_scaler: ports {
+                                phandle = <0x75>;
+                                #address-cells = <0x1>;
+                                #size-cells = <0x0>;
+
+                                scaler_port1v_proc_ss_scaler: port@1 {
+                                        phandle = <0x76>;
+                                        xlnx,video-width = <0x8>;
+                                        reg = <0x1>;
+                                        xlnx,video-format = <0x3>;
+
+                                        sca_outv_proc_ss_scaler: endpoint {
+                                                phandle = <0x49>;
+                                                remote-endpoint = <&v_frmbuf_wr_0v_proc_ss_scaler>;
+                                        };
+                                };
+
+                                scaler_port0v_proc_ss_scaler: port@0 {
+                                        phandle = <0x77>;
+                                        xlnx,video-width = <0x8>;
+                                        reg = <0x0>;
+                                        xlnx,video-format = <0x3>;
+
+                                        v_proc_ss_scalerv_proc_ss_csc: endpoint {
+                                                phandle = <0x42>;
+                                                remote-endpoint = <&csc_outv_proc_ss_csc>;
+                                        };
+                                };
+                        };
+                };
+
+                video_reset_gpio: gpio@41220000 {
+                        phandle = <0x7>;
+                        xlnx,gpio-board-interface = "Custom";
+                        compatible = "xlnx,axi-gpio-2.0", "xlnx,xps-gpio-1.00.a";
+                        xlnx,all-outputs = <0x1>;
+                        #gpio-cells = <0x2>;
+                        xlnx,gpio-width = <0x5>;
+                        xlnx,dout-default = <0x1f>;
+                        xlnx,is-dual = <0x0>;
+                        xlnx,ip-name = "axi_gpio";
+                        xlnx,tri-default-2 = <0xffffffff>;
+                        reg = <0x41220000 0x10000>;
+                        xlnx,all-inputs-2 = <0x0>;
+                        clocks = <&clkc 0xf>;
+                        xlnx,all-outputs-2 = <0x0>;
+                        gpio-controller;
+                        device_type = "gpio";
+                        xlnx,interrupt-present = <0x0>;
+                        xlnx,gpio2-board-interface = "Custom";
+                        xlnx,edk-iptype = "PERIPHERAL";
+                        xlnx,dout-default-2 = <0x0>;
+                        status = "okay";
+                        xlnx,gpio2-width = <0x20>;
+                        clock-names = "s_axi_aclk";
+                        xlnx,tri-default = <0xffffffff>;
+                        xlnx,name = "video_reset_gpio";
+                        xlnx,all-inputs = <0x0>;
+                };
+
+                mipi_csi2_rx_subsystem_0_rx: mipi_csi2_rx_subsystem_0_rx@0 {
+                        phandle = <0x2b>;
+                        xlnx,ip-name = "mipi_csi2_rx_ctrl";
+                        reg = <0x43c00000 0x1000>;
+                        xlnx,ppi-sig-width = <0x0>;
+                        xlnx,cmn-inc-vfb;
+                        xlnx,axis-tuser-width = <0x60>;
+                        compatible = "xlnx,mipi-csi2-rx-ctrl-1.0";
+                        xlnx,is-7series;
+                        xlnx,cmn-num-pixels = <0x1>;
+                        xlnx,cmn-proj-family = <0x0>;
+                        xlnx,csi2rx-dbg = <0x0>;
+                        xlnx,csi-opt1-regs = <0x0>;
+                        xlnx,disable-lite = <0x0>;
+                        xlnx,ppi-sync-width = <0x0>;
+                        xlnx,csi-filter-userdatatype = <0x0>;
+                        xlnx,csi-offload-nonimage = <0x0>;
+                        xlnx,csi-vc-off-10 = <0xb>;
+                        xlnx,emb-dw = <0x20>;
+                        xlnx,csi-vc-off-11 = <0xc>;
+                        xlnx,csi-vc-off-12 = <0xd>;
+                        status = "okay";
+                        xlnx,csi-vc-off-13 = <0xe>;
+                        xlnx,csi-vc-off-14 = <0xf>;
+                        xlnx,ppi-mult = <0x0>;
+                        xlnx,name = "mipi_csi2_rx_subsystem_0_rx";
+                        xlnx,csi-vc-off-0 = <0x1>;
+                        xlnx,csi-vc-off-1 = <0x2>;
+                        xlnx,csi-vc-off-2 = <0x3>;
+                        xlnx,csi-vc-off-3 = <0x4>;
+                        xlnx,csi-vc-off-4 = <0x5>;
+                        xlnx,csi-lanes = <0x2>;
+                        xlnx,csi-vc-off-5 = <0x6>;
+                        xlnx,is-hierarchy;
+                        xlnx,axis-fifo-depth = <0x800>;
+                        xlnx,csi-vc-off-6 = <0x7>;
+                        clocks = <&misc_clk_0>,
+                         <&misc_clk_1>,
+                         <&misc_clk_1>,
+                         <&clkc 0xf>,
+                         <&clkc 0xf>,
+                         <&clkc 0xf>;
+                        xlnx,axis-fifo-dcnt-width = <0xb>;
+                        xlnx,mipi-slv-int = <0x0>;
+                        xlnx,csi-vc-off-7 = <0x8>;
+                        xlnx,csi-vc-off-8 = <0x9>;
+                        xlnx,axis-tdest-width = <0x4>;
+                        xlnx,phy-mode = "DPHY";
+                        xlnx,csi-vc-off-9 = <0xa>;
+                        xlnx,edk-iptype = "PERIPHERAL";
+                        xlnx,cmn-pxl-format = "RAW8";
+                        xlnx,csi-opt2-crc = <0x0>;
+                        clock-names = "core_clk", "dl0_rxbyteclkhs", "dl1_rxbyteclkhs", "m_axis_aclk", "s_axi_aclk", "video_aclk";
+                        xlnx,yuv420-buf-dpth = <0x80>;
+                        xlnx,hp-io-bank-selection = <0x2e>;
+                        xlnx,csi-opt3-fixedlanes = <0x1>;
+                        xlnx,csi-en-vc-support = <0x0>;
+                        xlnx,hs-line-rate = <0x250>;
+                        xlnx,csi-fixed-vc = <0x0>;
+                        xlnx,csi-inv-shutdown = <0x1>;
+                        xlnx,axis-tdata-width = <0x20>;
+                        xlnx,header-data-width = <0x20>;
+                };
+
+                v_proc_ss_csc_csc: v_proc_ss_csc_csc@0 {
+                        phandle = <0x2c>;
+                        compatible = "xlnx,v-csc-1.1";
+                        xlnx,v-csc-max-width = <0x780>;
+                        xlnx,ip-name = "v_csc";
+                        xlnx,is-hierarchy;
+                        reg = <0x43c40000 0x10000>;
+                        clocks = <&clkc 0xf>;
+                        xlnx,s-axi-ctrl-addr-width = <0x9>;
+                        xlnx,samples-per-clock = <0x1>;
+                        xlnx,max-data-width = <0x8>;
+                        xlnx,enable-420 = <0x1>;
+                        xlnx,edk-iptype = "PERIPHERAL";
+                        xlnx,enable-422 = <0x1>;
+                        xlnx,enable-window = <0x1>;
+                        xlnx,v-csc-max-height = <0x438>;
+                        xlnx,csc-use-uram = <0x0>;
+                        status = "okay";
+                        clock-names = "ap_clk";
+                        xlnx,s-axi-ctrl-data-width = <0x20>;
+                        xlnx,name = "v_proc_ss_csc_csc";
+                };
+
+                v_proc_ss_scaler_hsc: v_proc_ss_scaler_hsc@0 {
+                        phandle = <0x2d>;
+                        xlnx,scale-mode = <0x2>;
+                        compatible = "xlnx,v-hscaler-1.1";
+                        xlnx,phase-shift = <0x6>;
+                        xlnx,enable-csc = <0x0>;
+                        xlnx,scaler-use-uram = <0x0>;
+                        xlnx,max-rows = <0x438>;
+                        xlnx,ip-name = "v_hscaler";
+                        xlnx,is-hierarchy;
+                        reg = <0x43c80000 0x10000>;
+                        clocks = <&clkc 0xf>;
+                        xlnx,s-axi-ctrl-addr-width = <0x10>;
+                        xlnx,samples-per-clock = <0x1>;
+                        xlnx,max-data-width = <0x8>;
+                        xlnx,enable-420 = <0x1>;
+                        xlnx,edk-iptype = "PERIPHERAL";
+                        xlnx,enable-422 = <0x1>;
+                        xlnx,max-cols = <0x780>;
+                        status = "okay";
+                        clock-names = "ap_clk";
+                        xlnx,num-video-components = <0x3>;
+                        xlnx,taps = <0x6>;
+                        xlnx,s-axi-ctrl-data-width = <0x20>;
+                        xlnx,name = "v_proc_ss_scaler_hsc";
+                };
+
+                v_proc_ss_scaler_reset_sel_axis: v_proc_ss_scaler_reset_sel_axis@10000 {
+                        phandle = <0x2e>;
+                        xlnx,gpio-board-interface = "Custom";
+                        compatible = "xlnx,axi-gpio-2.0", "xlnx,xps-gpio-1.00.a";
+                        xlnx,all-outputs = <0x0>;
+                        #gpio-cells = <0x2>;
+                        xlnx,gpio-width = <0x2>;
+                        xlnx,dout-default = <0x0>;
+                        xlnx,is-dual = <0x0>;
+                        xlnx,ip-name = "axi_gpio";
+                        xlnx,is-hierarchy;
+                        xlnx,tri-default-2 = <0xffffffff>;
+                        reg = <0x43c90000 0x10000>;
+                        xlnx,all-inputs-2 = <0x0>;
+                        clocks = <&clkc 0xf>;
+                        xlnx,all-outputs-2 = <0x0>;
+                        gpio-controller;
+                        device_type = "gpio";
+                        xlnx,interrupt-present = <0x0>;
+                        xlnx,gpio2-board-interface = "Custom";
+                        xlnx,edk-iptype = "PERIPHERAL";
+                        xlnx,dout-default-2 = <0x0>;
+                        status = "okay";
+                        xlnx,gpio2-width = <0x20>;
+                        clock-names = "s_axi_aclk";
+                        xlnx,tri-default = <0xffffffff>;
+                        xlnx,name = "v_proc_ss_scaler_reset_sel_axis";
+                        xlnx,all-inputs = <0x0>;
+                };
+
+                v_proc_ss_scaler_vsc: v_proc_ss_scaler_vsc@20000 {
+                        phandle = <0x2f>;
+                        xlnx,scale-mode = <0x2>;
+                        compatible = "xlnx,v-vscaler-1.1";
+                        xlnx,phase-shift = <0x6>;
+                        xlnx,scaler-use-uram = <0x0>;
+                        xlnx,max-rows = <0x438>;
+                        xlnx,ip-name = "v_vscaler";
+                        xlnx,is-hierarchy;
+                        reg = <0x43ca0000 0x10000>;
+                        clocks = <&clkc 0xf>;
+                        xlnx,s-axi-ctrl-addr-width = <0xc>;
+                        xlnx,samples-per-clock = <0x1>;
+                        xlnx,enable-420 = <0x1>;
+                        xlnx,max-data-width = <0x8>;
+                        xlnx,edk-iptype = "PERIPHERAL";
+                        xlnx,max-cols = <0x780>;
+                        status = "okay";
+                        clock-names = "ap_clk";
+                        xlnx,num-video-components = <0x3>;
+                        xlnx,taps = <0x6>;
+                        xlnx,s-axi-ctrl-data-width = <0x20>;
+                        xlnx,name = "v_proc_ss_scaler_vsc";
+                };
+
+                axis_rb_swap: axis_subsetaxis_rb_swap@0 {
+                        phandle = <0x78>;
+                        compatible = "xlnx,axis-subsetconv-1.1";
+
+                        axis_subset_portsaxis_rb_swap: ports {
+                                phandle = <0x79>;
+                                #address-cells = <0x1>;
+                                #size-cells = <0x0>;
+
+                                axis_subset_port1axis_rb_swap: port@1 {
+                                        phandle = <0x7a>;
+                                        reg = <0x1>;
+                                        xlnx,video-format = <0xc>;
+
+                                        axis_rb_swapv_gamma_lut_0: endpoint {
+                                                phandle = <0x7b>;
+                                        };
+                                };
+
+                                axis_subset_port0v_demosaic_0: port@0 {
+                                        phandle = <0x7c>;
+                                        reg = <0x0>;
+                                        xlnx,video-format = <0xc>;
+
+                                        v_demosaic_0axis_rb_swap: endpoint {
+                                                phandle = <0x7d>;
+                                        };
+                                };
+                        };
+                };
+
+                csi_dest: axis_subsetcsi_dest@0 {
+                        phandle = <0x7e>;
+                        compatible = "xlnx,axis-subsetconv-1.1";
+
+                        axis_subset_portscsi_dest: ports {
+                                phandle = <0x7f>;
+                                #address-cells = <0x1>;
+                                #size-cells = <0x0>;
+
+                                axis_subset_port0mipi_csi2_rx_subsystem_0: port@0 {
+                                        phandle = <0x80>;
+                                        reg = <0x0>;
+                                        xlnx,video-format = <0xc>;
+
+                                        csi_destmipi_csi2_rx_subsystem_0: endpoint {
+                                                phandle = <0x3f>;
+                                                remote-endpoint = <&mipi_csi2_rx_subsystem_0csi_dest>;
+                                        };
+                                };
+
+                                axis_subset_port1csi_dest: port@1 {
+                                        phandle = <0x81>;
+                                        reg = <0x1>;
+                                        xlnx,video-format = <0xc>;
+
+                                        csi_destv_demosaic_0: endpoint {
+                                                phandle = <0x40>;
+                                                remote-endpoint = <&v_demosaic_0csi_dest>;
+                                        };
+                                };
+                        };
+                };
+
+                vcap_v_proc_ss_scaler {
+                        compatible = "xlnx,video";
+                        dmas = <&v_frmbuf_wr_0 0x0>;
+                        dma-names = "port0";
+
+                        vcap_portsv_proc_ss_scaler: ports {
+                                phandle = <0x82>;
+                                #address-cells = <0x1>;
+                                #size-cells = <0x0>;
+
+                                vcap_portv_proc_ss_scaler: port@0 {
+                                        phandle = <0x83>;
+                                        direction = "input";
+                                        reg = <0x0>;
+
+                                        v_frmbuf_wr_0v_proc_ss_scaler: endpoint {
+                                                phandle = <0x44>;
+                                                remote-endpoint = <&sca_outv_proc_ss_scaler>;
+                                        };
+                                };
+                        };
+                };
+        };
+
+        ps7_qspi_linear_0_memory: memory@fc000000 {
+                phandle = <0x22>;
+                compatible = "xlnx,ps7-qspi-linear-1.00.a-memory";
+                xlnx,ip-name = "ps7_qspi_linear";
+                device_type = "memory";
+                memory_type = "linear_flash";
+                reg = <0xfc000000 0x1000000>;
+        };
+
+        ps7_ddr_0_memory: memory@00100000 {
+                phandle = <0x2>;
+                compatible = "xlnx,ps7-ddr-1.00.a";
+                xlnx,ip-name = "ps7_ddr";
+                device_type = "memory";
+                memory_type = "memory";
+                reg = <0x100000 0x1ff00000>;
+        };
+
+        ps7_ram_0_memory: memory@0 {
+                phandle = <0x3>;
+                compatible = "xlnx,ps7-ram-1.00.a";
+                xlnx,ip-name = "ps7_ram";
+                device_type = "memory";
+                memory_type = "memory";
+                reg = <0x0 0x30000>;
+        };
+
+        ps7_ram_1_memory: memory@ffff0000 {
+                phandle = <0x4>;
+                compatible = "xlnx,ps7-ram-1.00.a";
+                xlnx,ip-name = "ps7_ram";
+                device_type = "memory";
+                memory_type = "memory";
+                reg = <0xffff0000 0xfe00>;
+        };
+
+        chosen {
+                stdout-path = "serial0:115200n8";
+        };
+
+        aliases {
+                serial0 = "";
+                spi0 = "";
+                serial1 = "";
+                i2c0 = "";
+                ethernet0 = "";
+        };
+
+        __symbols__ {
+                cpus_a9 = "/cpus-a9@0";
+                ps7_cortexa9_0 = "/cpus-a9@0/cpu@0";
+                ps7_cortexa9_1 = "/cpus-a9@0/cpu@1";
+                fpga_full = "/fpga-region";
+                regulator_vccpint = "/fixedregulator";
+                replicator_out_port0 = "/replicator/out-ports/port@0/endpoint";
+                replicator_out_port1 = "/replicator/out-ports/port@1/endpoint";
+                replicator_in_port0 = "/replicator/in-ports/port/endpoint";
+                amba = "/axi";
+                adc = "/axi/adc@f8007100";
+                gpio0 = "/axi/gpio@e000a000";
+                i2c0 = "/axi/i2c@e0004000";
+                intc = "/axi/interrupt-controller@f8f01000";
+                L2 = "/axi/cache-controller@f8f02000";
+                mc = "/axi/memory-controller@f8006000";
+                ocm = "/axi/sram@fffc0000";
+                uart0 = "/axi/serial@e0000000";
+                qspi = "/axi/spi@e000d000";
+                gem0 = "/axi/ethernet@e000b000";
+                sdhci0 = "/axi/mmc@e0100000";
+                slcr = "/axi/slcr@f8000000";
+                clkc = "/axi/slcr@f8000000/clkc@100";
+                rstc = "/axi/slcr@f8000000/rstc@200";
+                pinctrl0 = "/axi/slcr@f8000000/pinctrl@700";
+                dmac_s = "/axi/dma-controller@f8003000";
+                devcfg = "/axi/devcfg@f8007000";
+                efuse = "/axi/efuse@f800d000";
+                global_timer = "/axi/timer@f8f00200";
+                ttc0 = "/axi/timer@f8001000";
+                ttc1 = "/axi/timer@f8002000";
+                scutimer = "/axi/timer@f8f00600";
+                scuwdt = "/axi/scuwatchdog@f8f00620";
+                usb0 = "/axi/usb@e0002000";
+                watchdog0 = "/axi/watchdog@f8005000";
+                coresight = "/axi/coresight@f8800000";
+                etb_in_port = "/axi/etb@f8801000/in-ports/port/endpoint";
+                tpiu_in_port = "/axi/tpiu@f8803000/in-ports/port/endpoint";
+                funnel_out_port = "/axi/funnel@f8804000/out-ports/port/endpoint";
+                funnel0_in_port0 = "/axi/funnel@f8804000/in-ports/port@0/endpoint";
+                funnel0_in_port1 = "/axi/funnel@f8804000/in-ports/port@1/endpoint";
+                ptm0_out_port = "/axi/ptm@f889c000/out-ports/port/endpoint";
+                ptm1_out_port = "/axi/ptm@f889d000/out-ports/port/endpoint";
+                ps7_pmu_0 = "/axi/ps7_pmu@f8891000";
+                ps7_ocmc_0 = "/axi/ps7_ocmc@f800c000";
+                ps7_gpv_0 = "/axi/ps7_gpv@f8900000";
+                ps7_scuc_0 = "/axi/ps7_scuc@f8f00000";
+                ps7_iop_bus_config_0 = "/axi/ps7_iop_bus_config@e0200000";
+                ps7_dma_ns = "/axi/ps7_dma@f8004000";
+                ps7_afi_0 = "/axi/ps7_afi@f8008000";
+                ps7_afi_1 = "/axi/ps7_afi@f8009000";
+                ps7_afi_2 = "/axi/ps7_afi@f800a000";
+                ps7_afi_3 = "/axi/ps7_afi@f800b000";
+                ps7_qspi_linear_0 = "/axi/ps7_qspi_linear@fc000000";
+                amba_pl = "/amba_pl";
+                clocking0 = "/amba_pl/clocking0";
+                misc_clk_1 = "/amba_pl/misc_clk_1";
+                misc_clk_0 = "/amba_pl/misc_clk_0";
+                cam_reset_gpio = "/amba_pl/gpio@41200000";
+                csi_reset_gpio = "/amba_pl/gpio@41210000";
+                mipi_csi2_rx_subsystem_0 = "/amba_pl/mipi_csi2_rx_subsystem@43c00000";
+                mipi_csi_portsmipi_csi2_rx_subsystem_0 = "/amba_pl/mipi_csi2_rx_subsystem@43c00000/ports";
+                mipi_csi_port1mipi_csi2_rx_subsystem_0 = "/amba_pl/mipi_csi2_rx_subsystem@43c00000/ports/port@1";
+                mipi_csi2_rx_subsystem_0csi_dest = "/amba_pl/mipi_csi2_rx_subsystem@43c00000/ports/port@1/endpoint";
+                mipi_csi_port0mipi_csi2_rx_subsystem_0 = "/amba_pl/mipi_csi2_rx_subsystem@43c00000/ports/port@0";
+                mipi_csi_inmipi_csi2_rx_subsystem_0 = "/amba_pl/mipi_csi2_rx_subsystem@43c00000/ports/port@0/endpoint";
+                v_demosaic_0 = "/amba_pl/v_demosaic@43c10000";
+                demosaic_portsv_demosaic_0 = "/amba_pl/v_demosaic@43c10000/ports";
+                demosaic_port1v_demosaic_0 = "/amba_pl/v_demosaic@43c10000/ports/port@1";
+                demosaic_port0v_demosaic_0 = "/amba_pl/v_demosaic@43c10000/ports/port@0";
+                v_demosaic_0csi_dest = "/amba_pl/v_demosaic@43c10000/ports/port@0/endpoint";
+                v_frmbuf_wr_0 = "/amba_pl/v_frmbuf_wr@43c20000";
+                v_gamma_lut_0 = "/amba_pl/v_gamma_lut@43c30000";
+                gamma_portsv_gamma_lut_0 = "/amba_pl/v_gamma_lut@43c30000/ports";
+                gamma_port1v_gamma_lut_0 = "/amba_pl/v_gamma_lut@43c30000/ports/port@1";
+                gamma_outv_gamma_lut_0 = "/amba_pl/v_gamma_lut@43c30000/ports/port@1/endpoint";
+                gamma_port0v_gamma_lut_0 = "/amba_pl/v_gamma_lut@43c30000/ports/port@0";
+                v_proc_ss_csc = "/amba_pl/v_proc_ss@43c40000";
+                csc_portsv_proc_ss_csc = "/amba_pl/v_proc_ss@43c40000/ports";
+                csc_port1v_proc_ss_csc = "/amba_pl/v_proc_ss@43c40000/ports/port@1";
+                csc_outv_proc_ss_csc = "/amba_pl/v_proc_ss@43c40000/ports/port@1/endpoint";
+                csc_port0v_proc_ss_csc = "/amba_pl/v_proc_ss@43c40000/ports/port@0";
+                v_proc_ss_cscv_gamma_lut_0 = "/amba_pl/v_proc_ss@43c40000/ports/port@0/endpoint";
+                v_proc_ss_scaler = "/amba_pl/v_proc_ss@43c80000";
+                scaler_portsv_proc_ss_scaler = "/amba_pl/v_proc_ss@43c80000/ports";
+                scaler_port1v_proc_ss_scaler = "/amba_pl/v_proc_ss@43c80000/ports/port@1";
+                sca_outv_proc_ss_scaler = "/amba_pl/v_proc_ss@43c80000/ports/port@1/endpoint";
+                scaler_port0v_proc_ss_scaler = "/amba_pl/v_proc_ss@43c80000/ports/port@0";
+                v_proc_ss_scalerv_proc_ss_csc = "/amba_pl/v_proc_ss@43c80000/ports/port@0/endpoint";
+                video_reset_gpio = "/amba_pl/gpio@41220000";
+                mipi_csi2_rx_subsystem_0_rx = "/amba_pl/mipi_csi2_rx_subsystem_0_rx@0";
+                v_proc_ss_csc_csc = "/amba_pl/v_proc_ss_csc_csc@0";
+                v_proc_ss_scaler_hsc = "/amba_pl/v_proc_ss_scaler_hsc@0";
+                v_proc_ss_scaler_reset_sel_axis = "/amba_pl/v_proc_ss_scaler_reset_sel_axis@10000";
+                v_proc_ss_scaler_vsc = "/amba_pl/v_proc_ss_scaler_vsc@20000";
+                axis_rb_swap = "/amba_pl/axis_subsetaxis_rb_swap@0";
+                axis_subset_portsaxis_rb_swap = "/amba_pl/axis_subsetaxis_rb_swap@0/ports";
+                axis_subset_port1axis_rb_swap = "/amba_pl/axis_subsetaxis_rb_swap@0/ports/port@1";
+                axis_rb_swapv_gamma_lut_0 = "/amba_pl/axis_subsetaxis_rb_swap@0/ports/port@1/endpoint";
+                axis_subset_port0v_demosaic_0 = "/amba_pl/axis_subsetaxis_rb_swap@0/ports/port@0";
+                v_demosaic_0axis_rb_swap = "/amba_pl/axis_subsetaxis_rb_swap@0/ports/port@0/endpoint";
+                csi_dest = "/amba_pl/axis_subsetcsi_dest@0";
+                axis_subset_portscsi_dest = "/amba_pl/axis_subsetcsi_dest@0/ports";
+                axis_subset_port0mipi_csi2_rx_subsystem_0 = "/amba_pl/axis_subsetcsi_dest@0/ports/port@0";
+                csi_destmipi_csi2_rx_subsystem_0 = "/amba_pl/axis_subsetcsi_dest@0/ports/port@0/endpoint";
+                axis_subset_port1csi_dest = "/amba_pl/axis_subsetcsi_dest@0/ports/port@1";
+                csi_destv_demosaic_0 = "/amba_pl/axis_subsetcsi_dest@0/ports/port@1/endpoint";
+                vcap_portsv_proc_ss_scaler = "/amba_pl/vcap_v_proc_ss_scaler/ports";
+                vcap_portv_proc_ss_scaler = "/amba_pl/vcap_v_proc_ss_scaler/ports/port@0";
+                v_frmbuf_wr_0v_proc_ss_scaler = "/amba_pl/vcap_v_proc_ss_scaler/ports/port@0/endpoint";
+                ps7_qspi_linear_0_memory = "/memory@fc000000";
+                ps7_ddr_0_memory = "/memory@00100000";
+                ps7_ram_0_memory = "/memory@0";
+                ps7_ram_1_memory = "/memory@ffff0000";
+        };
+};
